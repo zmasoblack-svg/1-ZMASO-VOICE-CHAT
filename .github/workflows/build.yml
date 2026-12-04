@@ -15,8 +15,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - run: cd app/zmaso && npm install && npx cap add android && node setup-android.js && npx cap sync android
-      - run: cd app/zmaso/android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+      - run: bash app/zmaso/ci.sh
       - uses: actions/upload-artifact@v4
         with:
           name: ZMASO-apk
